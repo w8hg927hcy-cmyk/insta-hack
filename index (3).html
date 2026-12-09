@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<title>FOLLOWLY — Instagram audience intelligence</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root{--bg:#09090d;--panel:#111118;--panel2:#171720;--line:#272733;--muted:#9292a3;--text:#f5f5fa;--accent:#a78bfa;--accent2:#7c5ce7;--green:#48d6a0;--red:#ff7187;--yellow:#f5c66b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -20%,#292044 0,transparent 38%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}button{cursor:pointer}.shell{display:grid;grid-template-columns:248px 1fr;min-height:100vh}.sidebar{border-right:1px solid var(--line);padding:26px 18px;background:#0c0c12;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;padding:0 10px 34px}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,#c4b5fd,#7651dd);display:grid;place-items:center;color:#171122;font-weight:900;font-size:19px;box-shadow:0 8px 28px #8b5cf633}.brand strong{font-size:17px;letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px;margin-top:-2px}.nav-label{color:#666678;font-size:10px;letter-spacing:1.5px;font-weight:700;padding:0 12px;margin:12px 0 9px}.nav{display:flex;align-items:center;gap:12px;color:#a4a4b4;padding:11px 12px;border-radius:10px;margin:2px 0;cursor:pointer;transition:.2s}.nav:hover,.nav.active{background:#211b32;color:#d7c9ff}.nav.active{box-shadow:inset 2px 0 #a78bfa}.nav .ico{width:18px;text-align:center;font-size:16px}.side-bottom{margin-top:auto;border:1px solid var(--line);background:linear-gradient(145deg,#171421,#101017);border-radius:14px;padding:14px}.side-bottom b{font-size:12px}.side-bottom p{color:var(--muted);font-size:11px;margin:5px 0 0}.main{min-width:0;padding:28px clamp(18px,4vw,52px) 50px;max-width:1600px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px;gap:16px}.crumb{color:var(--muted);font-size:12px}.topright{display:flex;align-items:center;gap:12px}.privacy{font-size:11px;color:#b7b0c8;border:1px solid var(--line);border-radius:30px;padding:7px 11px}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#2b2440;color:#d9caff;font-weight:700}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:25px}.eyebrow{color:var(--accent);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.heading h1{font-size:clamp(26px,4vw,36px);letter-spacing:-1.2px;margin:5px 0}.heading p{color:var(--muted);margin:0}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#171720;color:var(--text);padding:10px 15px;border-radius:10px;font-weight:650;font-size:12px;transition:.2s}.btn:hover{border-color:#7660a7;transform:translateY(-1px)}.btn.primary{background:linear-gradient(135deg,#b39aff,#8a67ed);color:#171122;border:0;box-shadow:0 8px 25px #8b5cf62b}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,#15151e,#101017);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.metric-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.metric-icon{width:31px;height:31px;display:grid;place-items:center;background:#29213b;color:#c7b5ff;border-radius:9px;font-size:15px}.metric{font-size:29px;letter-spacing:-1px;font-weight:750;margin:14px 0 2px}.sub{font-size:11px;color:var(--muted)}.positive{color:var(--green)}.negative{color:var(--red)}.content-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:14px;margin-top:15px}.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.card-head h3{margin:0;font-size:14px}.card-head span{color:var(--muted);font-size:11px}.chart-wrap{height:205px;position:relative}.chart-wrap canvas{width:100%;height:100%}.empty-chart{height:100%;display:grid;place-items:center;color:var(--muted);text-align:center;font-size:12px;border:1px dashed #30303c;border-radius:12px;padding:15px}.quick-list{display:grid;gap:12px}.quick-row{display:flex;justify-content:space-between;align-items:center;padding-bottom:11px;border-bottom:1px solid #252530}.quick-row:last-child{border:0;padding:0}.quick-row span{color:var(--muted);font-size:12px}.quick-row b{font-size:13px}.notice{border:1px solid #3a304f;background:#171321;color:#c7bddc;padding:12px 14px;border-radius:12px;font-size:11px;margin-top:15px}.notice strong{color:#eee6ff}.section{display:none}.section.active{display:block}.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:18px 0 13px;flex-wrap:wrap}.search{background:#12121a;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px 12px;min-width:220px;outline:none}.search:focus{border-color:#9075d5}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:#111118}.table{width:100%;border-collapse:collapse;min-width:500px}.table th{text-align:left;color:#88889a;font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:13px 16px;background:#15151e}.table td{padding:13px 16px;border-top:1px solid #252530;font-size:12px}.usercell{display:flex;align-items:center;gap:10px}.mini-avatar{width:29px;height:29px;border-radius:50%;background:#28223a;display:grid;place-items:center;color:#c8b6ff;font-weight:700}.tag{padding:4px 8px;border-radius:20px;font-size:10px;font-weight:700}.tag.red{background:#3b2029;color:#ff9cab}.tag.green{background:#17352d;color:#79e7bd}.tag.gray{background:#272733;color:#aaaabb}.empty{padding:35px;text-align:center;color:var(--muted);font-size:12px}.upload-box{border:1px dashed #5b4a7d;border-radius:16px;padding:28px;text-align:center;background:linear-gradient(145deg,#191426,#111119);margin:15px 0}.upload-box .upload-icon{font-size:27px;margin-bottom:8px}.upload-box h3{margin:4px 0 6px}.upload-box p{color:var(--muted);font-size:12px;max-width:480px;margin:0 auto 15px}.file-input{display:none}.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}.step{display:flex;gap:12px;margin:13px 0;color:var(--muted);font-size:12px}.step b{color:var(--text)}.stepnum{flex:0 0 25px;height:25px;border-radius:8px;background:#29213b;color:#cbbaff;display:grid;place-items:center;font-weight:800}.toast{position:fixed;right:22px;bottom:22px;padding:13px 17px;border-radius:12px;background:#242033;border:1px solid #594a78;color:#eee7ff;box-shadow:0 12px 40px #0008;display:none;z-index:5;max-width:min(420px,90vw)}.footer{margin-top:25px;color:#6f6f80;font-size:10px;text-align:center}.mobile-menu{display:none}
+@media(max-width:950px){.shell{grid-template-columns:72px 1fr}.sidebar{padding:20px 10px}.brand{padding:0 8px 30px}.brand div:last-child,.nav-label,.nav span:last-child,.side-bottom{display:none}.nav{justify-content:center;padding:12px 8px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.shell{display:block}.sidebar{position:sticky;top:0;z-index:4;height:62px;flex-direction:row;align-items:center;justify-content:space-between;padding:8px 13px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0}.brand div:last-child{display:block}.brand strong{font-size:14px}.brand small{display:none}.sidebar nav{display:flex;gap:3px}.nav{margin:0;padding:9px}.nav span:last-child,.nav-label,.side-bottom{display:none}.nav .ico{font-size:15px}.main{padding:19px 14px 35px}.topbar{margin-bottom:23px}.privacy{display:none}.heading{display:block}.heading .actions{margin-top:15px}.grid{gap:9px}.card{padding:13px}.metric{font-size:24px}.content-grid,.split{grid-template-columns:1fr}.content-grid{gap:10px}.search{min-width:0;width:100%}.toolbar{align-items:stretch}.toolbar .btn{flex:1}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">F</div><div><strong>FOLLOWLY</strong><small>YOUR AUDIENCE, DECODED</small></div></div>
+ <nav>
+  <div class="nav-label">WORKSPACE</div>
+  <div class="nav active" data-page="overview"><span class="ico">▦</span><span>Overview</span></div>
+  <div class="nav" data-page="unfollowers"><span class="ico">↘</span><span>Unfollowers</span></div>
+  <div class="nav" data-page="notback"><span class="ico">⇄</span><span>Not following back</span></div>
+  <div class="nav" data-page="followers"><span class="ico">♙</span><span>Followers</span></div>
+  <div class="nav-label">MANAGE</div>
+  <div class="nav" data-page="import"><span class="ico">⇧</span><span>Import data</span></div>
+ </nav>
+ <div class="side-bottom"><b>Private by design</b><p>Your export is processed in this browser. Never share your Instagram password.</p></div>
+</aside>
+<main class="main">
+ <div class="topbar"><div class="crumb">Workspace&nbsp; / &nbsp;<span id="crumb">Overview</span></div><div class="topright"><div class="privacy">◈ &nbsp; Browser-only storage</div><div class="avatar">U</div></div></div>
+ <section id="overview" class="section active">
+  <div class="heading"><div><div class="eyebrow">AUDIENCE INTELLIGENCE</div><h1>Your Instagram, in focus.</h1><p>A clearer picture of who follows you and how your audience changes.</p></div><div class="actions"><button class="btn" id="exportBtn">Export report</button><button class="btn primary" data-goto="import">＋ Import Instagram data</button></div></div>
+  <div class="grid">
+   <div class="card"><div class="metric-top">Followers <span class="metric-icon">♙</span></div><div class="metric" id="followersMetric">—</div><div class="sub" id="followersSub">Import a snapshot to begin</div></div>
+   <div class="card"><div class="metric-top">Following <span class="metric-icon">↗</span></div><div class="metric" id="followingMetric">—</div><div class="sub">Accounts you follow</div></div>
+   <div class="card"><div class="metric-top">Not following back <span class="metric-icon">⇄</span></div><div class="metric" id="notbackMetric">—</div><div class="sub">You follow them; they don't follow you</div></div>
+   <div class="card"><div class="metric-top">Unfollowers detected <span class="metric-icon">↘</span></div><div class="metric" id="unfollowersMetric">—</div><div class="sub">Since your previous snapshot</div></div>
+  </div>
+  <div class="content-grid">
+   <div class="card"><div class="card-head"><h3>Follower history</h3><span id="historyCount">No snapshots yet</span></div><div class="chart-wrap" id="chartArea"><div class="empty-chart">Your follower trend will appear here after you import at least one Instagram export.</div></div></div>
+   <div class="card"><div class="card-head"><h3>Audience overview</h3><span>Latest snapshot</span></div><div class="quick-list"><div class="quick-row"><span>New followers since last import</span><b id="newFollowers">—</b></div><div class="quick-row"><span>Following added since last import</span><b id="newFollowing">—</b></div><div class="quick-row"><span>Latest import</span><b id="lastImport">—</b></div><div class="quick-row"><span>Saved snapshots</span><b id="snapCount">0</b></div></div><div class="notice"><strong>Heads up:</strong> Instagram exports are snapshots, not live feeds. Import a fresh export periodically to detect changes.</div></div>
+  </div>
+  <div class="footer">FOLLOWLY · Independent audience-tracking tool · Not affiliated with Instagram or Meta</div>
+ </section>
+ <section id="unfollowers" class="section">
+  <div class="heading"><div><div class="eyebrow">FOLLOWER CHANGES</div><h1>Unfollowers</h1><p>Accounts present in your previous snapshot but missing from the latest one.</p></div><button class="btn primary" data-goto="import">＋ Import latest data</button></div>
+  <div class="notice"><strong>Accuracy note:</strong> We can show exact usernames only when you have an earlier followers snapshot to compare. A follower-count drop alone cannot reveal who left.</div>
+  <div class="toolbar"><input class="search" id="unfollowSearch" placeholder="Search usernames…"><span class="sub" id="unfollowCount">0 detected</span></div>
+  <div class="table-wrap"><table class="table"><thead><tr><th>Account</th><th>Status</th><th>Detected</th></tr></thead><tbody id="unfollowRows"><tr><td colspan="3" class="empty">No unfollowers detected yet. Import a second snapshot to compare.</td></tr></tbody></table></div>
+ </section>
+ <section id="notback" class="section">
+  <div class="heading"><div><div class="eyebrow">FOLLOWING CHECK</div><h1>Not following back</h1><p>People you follow who aren't in your followers list.</p></div><button class="btn primary" data-goto="import">＋ Import data</button></div>
+  <div class="toolbar"><input class="search" id="notbackSearch" placeholder="Search usernames…"><span class="sub" id="notbackCount">0 accounts</span></div>
+  <div class="table-wrap"><table class="table"><thead><tr><th>Account</th><th>Relationship</th></tr></thead><tbody id="notbackRows"><tr><td colspan="2" class="empty">Import your Instagram export to see this list.</td></tr></tbody></table></div>
+ </section>
+ <section id="followers" class="section">
+  <div class="heading"><div><div class="eyebrow">YOUR COMMUNITY</div><h1>Followers</h1><p>Your latest imported follower list.</p></div><button class="btn primary" data-goto="import">＋ Update list</button></div>
+  <div class="toolbar"><input class="search" id="followersSearch" placeholder="Search followers…"><span class="sub" id="followersCount">0 followers</span></div>
+  <div class="table-wrap"><table class="table"><thead><tr><th>Account</th><th>Current status</th></tr></thead><tbody id="followersRows"><tr><td colspan="2" class="empty">Import your Instagram export to see your followers.</td></tr></tbody></table></div>
+ </section>
+ <section id="import" class="section">
+  <div class="heading"><div><div class="eyebrow">DATA CENTER</div><h1>Import Instagram data</h1><p>Upload an Instagram information export to build your private tracking history.</p></div></div>
+  <div class="upload-box"><div class="upload-icon">⇧</div><h3>Drop your Instagram export here</h3><p>Choose the ZIP file downloaded from Instagram, or upload the followers and following JSON files. Your files are processed locally in your browser.</p><input class="file-input" type="file" id="fileInput" accept=".zip,.json,application/json"><button class="btn primary" id="chooseFile">Choose export file</button><div class="sub" id="fileStatus" style="margin-top:12px">Supported: Instagram ZIP export or followers/following JSON</div></div>
+  <div class="split"><div class="card"><div class="card-head"><h3>How to download your data</h3><span>Instagram app</span></div><div class="step"><div class="stepnum">1</div><div>Open Instagram <b>Settings and activity</b>.</div></div><div class="step"><div class="stepnum">2</div><div>Go to <b>Accounts Center → Your information and permissions</b>.</div></div><div class="step"><div class="stepnum">3</div><div>Choose <b>Download your information</b> and select your Instagram account.</div></div><div class="step"><div class="stepnum">4</div><div>Choose followers and following information, JSON format, and download the export.</div></div></div>
+  <div class="card"><div class="card-head"><h3>Build your history</h3><span>Important</span></div><p class="sub" style="line-height:1.8">Your first import creates a baseline. Import a newer export later to see who disappeared from your followers list and who is new. If you have an older export, import it first to establish an earlier baseline.</p><div class="notice">No password required. Never enter your Instagram password into third-party tracker websites.</div><button class="btn" id="clearData" style="margin-top:12px">Clear data from this browser</button></div></div>
+ </section>
+</main>
+</div><div class="toast" id="toast"></div>
+<script>
+const KEY='followly_snapshots_v1';
+let snapshots=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function save(){localStorage.setItem(KEY,JSON.stringify(snapshots))}
+function latest(){return snapshots[snapshots.length-1]||null}
+function previous(){return snapshots[snapshots.length-2]||null}
+function setPage(page){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('.nav[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));document.getElementById('crumb').textContent=page==='notback'?'Not following back':page[0].toUpperCase()+page.slice(1);window.scrollTo(0,0)}
+document.querySelectorAll('[data-page]').forEach(x=>x.addEventListener('click',()=>setPage(x.dataset.page)));
+document.querySelectorAll('[data-goto]').forEach(x=>x.addEventListener('click',()=>setPage(x.dataset.goto)));
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';clearTimeout(window._tt);window._tt=setTimeout(()=>t.style.display='none',3500)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function extractHandles(obj){
+ let out=[];
+ function walk(x){if(Array.isArray(x)){x.forEach(walk);return}if(!x||typeof x!=='object')return;
+  if(Array.isArray(x.string_list_data)){for(const d of x.string_list_data){if(d&&d.value)out.push(String(d.value).replace(/^@/,''));}}
+  for(const [k,v] of Object.entries(x)){if(k!=='string_list_data'&&v&&typeof v==='object')walk(v)}
+ }
+ walk(obj);return [...new Set(out.map(x=>x.trim()).filter(Boolean))].sort((a,b)=>a.toLowerCase().localeCompare(b.toLowerCase()));
+}
+function findJsonFiles(zip){let found={followers:[],following:[]};for(const [name,file] of Object.entries(zip.files)){if(file.dir||!name.toLowerCase().endsWith('.json'))continue;let low=name.toLowerCase();if(/followers(_\d+)?\.json$/.test(low))found.followers.push(file);if(/following\.json$/.test(low))found.following.push(file)}return found}
+async function parseFiles(file){
+ let followerObjs=[],followingObj=[];
+ if(file.name.toLowerCase().endsWith('.zip')){
+  if(!window.JSZip)throw Error('ZIP reader could not load. Check your internet connection and refresh.');
+  let zip=await JSZip.loadAsync(file),f=findJsonFiles(zip);
+  for(let z of f.followers)followerObjs.push(JSON.parse(await z.async('text')));
+  for(let z of f.following)followingObj.push(JSON.parse(await z.async('text')));
+ }else{
+  let obj=JSON.parse(await file.text());
+  if(Array.isArray(obj)){followerObjs=[obj]}
+  else if(obj.relationships_followers||obj.relationships_following){if(obj.relationships_followers)followerObjs=[obj.relationships_followers];if(obj.relationships_following)followingObj=[obj.relationships_following]}
+  else if(obj.string_list_data)followerObjs=[obj];
+  else throw Error('Could not recognize this JSON. Please upload the original Instagram ZIP export or the correct followers/following JSON files.');
+ }
+ const followers=[...new Set(followerObjs.flatMap(extractHandles))].sort();
+ const following=[...new Set(followingObj.flatMap(extractHandles))].sort();
+ if(!followers.length&&!following.length)throw Error('No follower/following entries found. In Accounts Center, request the Followers and following category in JSON format.');
+ if(!followers.length||!following.length)throw Error('This upload contains only one list. Please upload the complete ZIP export containing both followers and following.');
+ return {followers,following};
+}
+const fi=document.getElementById('fileInput');
+document.getElementById('chooseFile').onclick=()=>fi.click();
+fi.onchange=async()=>{if(!fi.files[0])return;let file=fi.files[0];document.getElementById('fileStatus').textContent='Reading '+file.name+'…';try{let data=await parseFiles(file);let snap={date:new Date().toISOString(),followers:data.followers,following:data.following};snapshots.push(snap);save();document.getElementById('fileStatus').textContent='Imported successfully: '+file.name;render();toast(`Imported ${data.followers.length} followers and ${data.following.length} following.`);setPage('overview')}catch(e){document.getElementById('fileStatus').textContent=e.message;toast(e.message)}finally{fi.value=''}};
+const drop=document.querySelector('.upload-box');drop.addEventListener('dragover',e=>{e.preventDefault();drop.style.borderColor='#b39aff'});drop.addEventListener('dragleave',()=>drop.style.borderColor='');drop.addEventListener('drop',e=>{e.preventDefault();drop.style.borderColor='';let f=e.dataTransfer.files[0];if(f){const dt=new DataTransfer();dt.items.add(f);fi.files=dt.files;fi.onchange()}});
+function diff(a,b){let bs=new Set(b.map(x=>x.toLowerCase()));return a.filter(x=>!bs.has(x.toLowerCase()))}
+function datefmt(d){return new Date(d).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}
+function rows(target,arr,kind,search=''){let q=search.toLowerCase();let filtered=arr.filter(x=>x.toLowerCase().includes(q));let el=document.getElementById(target);if(!filtered.length){el.innerHTML=`<tr><td colspan="${kind==='unfollow'?3:2}" class="empty">${arr.length?'No matching usernames.':'Nothing to show yet.'}</td></tr>`;return}
+ el.innerHTML=filtered.slice(0,1000).map(x=>`<tr><td><div class="usercell"><div class="mini-avatar">${esc(x.slice(0,1).toUpperCase())}</div><b>@${esc(x)}</b></div></td>${kind==='unfollow'?`<td><span class="tag red">Unfollowed</span></td><td>${esc(datefmt(latest().date))}</td>`:`<td><span class="tag ${kind==='follower'?'green':'gray'}">${kind==='follower'?'Following you':'Not following back'}</span></td>`}</tr>`).join('');
+}
+function render(){
+ let l=latest(),p=previous();if(!l)return;
+ let un=p?diff(p.followers,l.followers):[],newf=p?diff(l.followers,p.followers):[],nb=diff(l.following,l.followers);
+ document.getElementById('followersMetric').textContent=l.followers.length.toLocaleString();
+ document.getElementById('followingMetric').textContent=l.following.length.toLocaleString();
+ document.getElementById('notbackMetric').textContent=nb.length.toLocaleString();
+ document.getElementById('unfollowersMetric').textContent=p?un.length.toLocaleString():'—';
+ document.getElementById('followersSub').textContent=p?`${newf.length} new since previous import`:'Baseline snapshot saved';
+ document.getElementById('newFollowers').textContent=p?`+${newf.length}`:'—';
+ document.getElementById('newFollowing').textContent=p?`+${diff(l.following,p.following).length}`:'—';
+ document.getElementById('lastImport').textContent=datefmt(l.date);
+ document.getElementById('snapCount').textContent=snapshots.length;
+ document.getElementById('historyCount').textContent=`${snapshots.length} snapshot${snapshots.length===1?'':'s'}`;
+ document.getElementById('unfollowCount').textContent=`${un.length} detected`;
+ document.getElementById('notbackCount').textContent=`${nb.length} accounts`;
+ document.getElementById('followersCount').textContent=`${l.followers.length} followers`;
+ rows('unfollowRows',un,'unfollow');rows('notbackRows',nb,'notback');rows('followersRows',l.followers,'follower');
+ drawChart();
+}
+function drawChart(){let area=document.getElementById('chartArea');if(snapshots.length<2){area.innerHTML='<div class="empty-chart">Import another snapshot later to see your follower trend over time.</div>';return}
+ area.innerHTML='<canvas id="trend"></canvas>';let c=document.getElementById('trend'),ctx=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,dpr=devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);
+ let vals=snapshots.map(s=>s.followers.length),min=Math.min(...vals),max=Math.max(...vals);if(min===max){min-=1;max+=1}let pad=25,pts=vals.map((v,i)=>({x:pad+i*(w-2*pad)/Math.max(1,vals.length-1),y:h-pad-(v-min)/(max-min)*(h-2*pad)}));
+ ctx.strokeStyle='#302b3d';ctx.lineWidth=1;for(let i=0;i<4;i++){let y=pad+i*(h-2*pad)/3;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(w-pad,y);ctx.stroke()}
+ let grad=ctx.createLinearGradient(0,pad,0,h);grad.addColorStop(0,'rgba(167,139,250,.28)');grad.addColorStop(1,'rgba(167,139,250,0)');ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.lineTo(pts[pts.length-1].x,h-pad);ctx.lineTo(pts[0].x,h-pad);ctx.closePath();ctx.fillStyle=grad;ctx.fill();
+ ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle='#b39aff';ctx.lineWidth=2.5;ctx.stroke();pts.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,3.5,0,Math.PI*2);ctx.fillStyle='#d6c8ff';ctx.fill()});
+}
+[['unfollowSearch','unfollowRows','unfollow'],['notbackSearch','notbackRows','notback'],['followersSearch','followersRows','follower']].forEach(([inp,tbody,type])=>document.getElementById(inp).addEventListener('input',e=>{let l=latest(),p=previous();if(!l)return;let arr=type==='unfollow'?(p?diff(p.followers,l.followers):[]):type==='notback'?diff(l.following,l.followers):l.followers;rows(tbody,arr,type,e.target.value)}));
+document.getElementById('clearData').onclick=()=>{if(confirm('Delete all FOLLOWLY snapshots stored in this browser? This cannot be undone.')){snapshots=[];save();location.reload()}};
+document.getElementById('exportBtn').onclick=()=>{if(!latest()){toast('Import an Instagram export first.');return}let l=latest(),p=previous(),un=p?diff(p.followers,l.followers):[],nb=diff(l.following,l.followers);let report={generatedAt:new Date().toISOString(),latestSnapshot:datefmt(l.date),followers:l.followers.length,following:l.following.length,unfollowersDetected:un,notFollowingBack:nb,history:snapshots.map(s=>({date:s.date,followers:s.followers.length,following:s.following.length}))};let blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='followly-report.json';a.click();URL.revokeObjectURL(a.href)};
+render();
+</script>
+</body></html>
